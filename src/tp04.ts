@@ -15,4 +15,6 @@ class villes {
 
 let h = new departements('Hérault','34000')
 let m = new villes('montpellier',300000,h)
-console.log(m.nom,m.pop,m.departement.nom,m.departement.code)
+
+// test
+//console.log(m.nom,m.pop,m.departement.nom,m.departement.code)

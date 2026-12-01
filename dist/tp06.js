@@ -24,5 +24,5 @@ class villes {
 let h = new departements('Hérault', '34000');
 let m = new villes('montpellier', 300000, h);
 // test
-h.upper();
+//h.upper();
 //# sourceMappingURL=tp06.js.map

@@ -26,9 +26,9 @@
     </style>
   </head>
   <body class="bg-fond-page px-6 py-2 font-titre">
-    <main class="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row">
-      <section class="flex items-center justify-center px-4 lg:flex-[2]">
-        <article class="w-full max-w-md rounded-fiche border border-cadre bg-white p-8 shadow-sm">
+    <main class="mx-auto flex max-w-7xl flex-col gap-8 lg:grid lg:grid-cols-[10fr_11fr]">
+      <section class="flex items-center justify-center bg-slate-300 p-6">
+        <article class="w-full rounded-fiche border border-cadre bg-white p-8 shadow-sm">
           <svg
             class="mb-3 h-14 w-14 text-formation"
             viewBox="0 0 24 24"
@@ -56,7 +56,7 @@
       </section>
 
       <section
-        class="rounded-fiche border border-cadre bg-white p-6 shadow-sm lg:flex-[3]"
+        class="rounded-fiche border border-cadre bg-white p-6 shadow-sm"
         aria-labelledby="formules-titre"
       >
         <h2 id="formules-titre" class="mb-8 text-center text-4xl font-bold text-encre">
@@ -64,7 +64,9 @@
         </h2>
 
         <div class="grid gap-6 sm:grid-cols-2">
-          <article class="rounded-2xl border border-cadre p-7 text-center">
+          <article
+            class="group rounded-2xl border border-cadre p-7 text-center transition hover:border-formation hover:ring-2 hover:ring-formation hover:shadow-md"
+          >
             <h3 class="text-3xl font-bold text-encre">Essentiel</h3>
             <p class="mt-6 flex items-baseline justify-center gap-1">
               <span class="text-4xl font-extrabold text-encre">19 €</span>
@@ -72,13 +74,15 @@
             </p>
             <a
               href=""
-              class="mt-6 block rounded-bouton border border-cadre px-6 py-4 text-xl font-bold text-encre transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-formation"
+              class="mt-6 block rounded-bouton border border-cadre px-6 py-4 text-xl font-bold text-encre transition group-hover:border-formation group-hover:bg-formation group-hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-formation"
             >
               Choisir
             </a>
           </article>
 
-          <article class="rounded-2xl border-2 border-formation p-7 text-center">
+          <article
+            class="group rounded-2xl border border-cadre p-7 text-center transition hover:border-formation hover:ring-2 hover:ring-formation hover:shadow-md"
+          >
             <h3 class="text-3xl font-bold text-encre">Pro</h3>
             <p class="mt-6 flex items-baseline justify-center gap-1">
               <span class="text-4xl font-extrabold text-encre">39 €</span>
@@ -86,7 +90,7 @@
             </p>
             <a
               href=""
-              class="mt-6 block rounded-bouton bg-formation px-6 py-4 text-xl font-bold text-white transition hover:bg-formation-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-formation"
+              class="mt-6 block rounded-bouton border border-cadre px-6 py-4 text-xl font-bold text-encre transition group-hover:border-formation group-hover:bg-formation group-hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-formation"
             >
               Choisir
             </a>

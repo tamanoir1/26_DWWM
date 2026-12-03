@@ -1,0 +1,28 @@
+{
+  "name": "comptoir-pret",
+  "private": true,
+  "type": "module",
+  "description": "Comptoir de prêt — environnement EX-04 et portes de qualité.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "bdd": "node --import tsx node_modules/@cucumber/cucumber/bin/cucumber.js",
+    "types": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "fmt": "prettier --check .",
+    "check": "npm test && npm run bdd && npm run types && npm run lint && npm run fmt",
+    "secrets": "gitleaks detect --no-banner"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.2.4"
+  }
+}

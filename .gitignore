@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+dist/
+.env
+*.db
+data/
+
+# Projets d'autres cours présents dans le dépôt
+TS1/projet-typescript/node_modules/
+TS1/projet-typescript/dist/

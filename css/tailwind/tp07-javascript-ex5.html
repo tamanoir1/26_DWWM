@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catalogue FormaWeb – Exercice 5</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+
+    <script>
+      const formations = [
+        { nom: 'HTML et CSS', duree: '14h', niveau: 'Débutant' },
+        { nom: 'Javascript', duree: '35h', niveau: 'Intermédiaire' },
+        { nom: 'Tailwind CSS', duree: '14h', niveau: 'Intermédiaire' },
+        { nom: 'SASS et SCSS', duree: '14h', niveau: 'Intermédiaire' },
+      ];
+
+      function init() {
+        const catalogue = document.getElementById('catalogue');
+
+        for (const formation of formations) {
+          const carte = document.createElement('article');
+          carte.className =
+            'flex flex-col p-6 bg-white border border-slate-200 rounded-xl shadow-sm';
+
+          const titre = document.createElement('h2');
+          titre.className = 'text-2xl font-bold mb-2';
+          titre.textContent = formation.nom;
+
+          const infos = document.createElement('p');
+          infos.className = 'text-slate-600';
+          infos.textContent = 'Durée : ' + formation.duree + ' – Niveau : ' + formation.niveau;
+
+          const zoneLien = document.createElement('div');
+          zoneLien.className = 'mt-auto pt-4';
+
+          const lien = document.createElement('a');
+          lien.href = '#';
+          lien.className =
+            'inline-block px-4 py-2 rounded-xl bg-blue-700 text-white hover:bg-blue-800';
+          lien.textContent = 'Découvrir ' + formation.nom;
+
+          zoneLien.append(lien);
+          carte.append(titre, infos, zoneLien);
+          catalogue.append(carte);
+        }
+      }
+    </script>
+  </head>
+  <body onload="init()" class="bg-slate-50">
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <header class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-6">
+        <h1 class="text-3xl font-bold">Catalogue FormaWeb</h1>
+      </header>
+
+      <section
+        id="catalogue"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      ></section>
+    </main>
+  </body>
+</html>

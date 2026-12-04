@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inscription à une formation – TP 9</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="min-h-screen p-6 bg-slate-300">
+    <main class="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md">
+      <h1 class="text-2xl font-bold text-slate-900 mb-4">Inscription à une formation</h1>
+
+      <form class="flex flex-col gap-4">
+        <div>
+          <label for="nom" class="label-form">Nom</label>
+          <input id="nom" name="nom" type="text" required class="champ-form" />
+        </div>
+
+        <div>
+          <label for="prenom" class="label-form">Prénom</label>
+          <input id="prenom" name="prenom" type="text" required class="champ-form" />
+        </div>
+
+        <div>
+          <label for="email" class="label-form">E-mail</label>
+          <input id="email" name="email" type="email" required class="champ-form" />
+        </div>
+
+        <div>
+          <label for="formation" class="label-form">Formation</label>
+          <select id="formation" name="formation" required class="champ-form">
+            <option value="">Choisissez une formation</option>
+            <option value="java">Java</option>
+            <option value="web">Web</option>
+            <option value="devops">DevOps</option>
+          </select>
+        </div>
+
+        <fieldset class="groupe-form">
+          <legend class="legende-form">Modalité</legend>
+          <div class="flex items-center gap-2">
+            <input id="distance" name="modalite" type="radio" value="distance" checked />
+            <label for="distance" class="text-sm">À distance</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="presentiel" name="modalite" type="radio" value="presentiel" />
+            <label for="presentiel" class="text-sm">En présentiel</label>
+          </div>
+        </fieldset>
+
+        <button
+          type="submit"
+          class="w-full px-4 py-2 rounded-champ bg-bouton text-white font-bold hover:bg-bouton-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bouton"
+        >
+          S'inscrire
+        </button>
+      </form>
+    </main>
+  </body>
+</html>

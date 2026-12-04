@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bordure-champ: #cbd5e1;
+  --radius-champ: 0.5rem;
+  --color-bouton: #4338ca;
+  --color-bouton-fonce: #3730a3;
+  --color-label: #0f172a;
+}
+
+.label-form {
+  @apply block mb-1 text-sm font-bold text-label;
+}
+
+.champ-form {
+  @apply w-full px-3 py-2 bg-white border border-bordure-champ rounded-champ
+         focus:outline-2 focus:outline-offset-2 focus:outline-bouton;
+}
+
+.groupe-form {
+  @apply px-3 pb-3 border border-bordure-champ rounded-champ;
+}
+
+.legende-form {
+  @apply px-1 text-sm font-bold text-label;
+}

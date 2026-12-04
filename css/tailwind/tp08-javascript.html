@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inscription à une formation – TP 11</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+
+    <style type="text/tailwindcss">
+      @theme {
+        --color-bordure-champ: #cbd5e1;
+        --radius-champ: 0.5rem;
+        --color-bouton: #4338ca;
+        --color-bouton-fonce: #3730a3;
+        --color-label: #0f172a;
+      }
+      .label-form {
+        @apply block mb-1 text-sm font-bold text-label;
+      }
+      .champ-form {
+        @apply w-full px-3 py-2 bg-white border border-bordure-champ rounded-champ
+                           focus:outline-2 focus:outline-offset-2 focus:outline-bouton;
+      }
+      .groupe-form {
+        @apply px-3 pb-3 border border-bordure-champ rounded-champ;
+      }
+      .legende-form {
+        @apply px-1 text-sm font-bold text-label;
+      }
+    </style>
+
+    <script>
+      let minuteur;
+
+      function soumettre(event) {
+        event.preventDefault();
+
+        const bouton = document.querySelector('button[type="submit"]');
+        bouton.style.backgroundColor = '#16a34a';
+
+        const valeurs = {
+          nom: document.getElementById('nom').value,
+          prenom: document.getElementById('prenom').value,
+          email: document.getElementById('email').value,
+          formation: document.getElementById('formation').value,
+          modalite: document.querySelector('input[name="modalite"]:checked').value,
+        };
+        console.log('Valeurs saisies :', valeurs);
+
+        const erreur = document.getElementById('error');
+        erreur.textContent = "Le serveur est inaccessible, veuillez contacter l'administrateur";
+        erreur.classList.remove('hidden');
+
+        clearTimeout(minuteur);
+        minuteur = setTimeout(function () {
+          erreur.classList.add('hidden');
+        }, 3000);
+      }
+    </script>
+  </head>
+  <body class="min-h-screen p-6 bg-slate-300">
+    <main class="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md">
+      <h1 class="text-2xl font-bold text-slate-900 mb-4">Inscription à une formation</h1>
+
+      <form class="flex flex-col gap-4">
+        <div>
+          <label for="nom" class="label-form">Nom</label>
+          <input id="nom" name="nom" type="text" required class="champ-form" />
+        </div>
+
+        <div>
+          <label for="prenom" class="label-form">Prénom</label>
+          <input id="prenom" name="prenom" type="text" required class="champ-form" />
+        </div>
+
+        <div>
+          <label for="email" class="label-form">E-mail</label>
+          <input id="email" name="email" type="email" required class="champ-form" />
+        </div>
+
+        <div>
+          <label for="formation" class="label-form">Formation</label>
+          <select id="formation" name="formation" required class="champ-form">
+            <option value="">Choisissez une formation</option>
+            <option value="java">Java</option>
+            <option value="web">Web</option>
+            <option value="devops">DevOps</option>
+          </select>
+        </div>
+
+        <fieldset class="groupe-form">
+          <legend class="legende-form">Modalité</legend>
+          <div class="flex items-center gap-2">
+            <input id="distance" name="modalite" type="radio" value="distance" checked />
+            <label for="distance" class="text-sm">À distance</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="presentiel" name="modalite" type="radio" value="presentiel" />
+            <label for="presentiel" class="text-sm">En présentiel</label>
+          </div>
+        </fieldset>
+
+        <button
+          type="submit"
+          onclick="soumettre(event)"
+          class="w-full px-4 py-2 rounded-champ bg-bouton text-white font-bold hover:bg-bouton-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bouton"
+        >
+          S'inscrire
+        </button>
+
+        <div id="error" role="alert" class="hidden p-3 rounded-champ bg-red-600 text-white"></div>
+      </form>
+    </main>
+  </body>
+</html>

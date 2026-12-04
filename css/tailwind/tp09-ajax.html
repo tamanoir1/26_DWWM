@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Appels Ajax – TP 9</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+
+    <script>
+      const URL_POLLUTION = 'https://digicode.cleverapps.io/json/pays/pollution';
+      const URL_CAPITALES = 'https://countriesnow.space/api/v0.1/countries/capital';
+      const URL_UTILISATEURS = 'https://digicode.cleverapps.io/utilisateurs/';
+
+      async function chargerTexte(url) {
+        const reponse = await fetch(url);
+        if (!reponse.ok) {
+          throw new Error('Erreur HTTP ' + reponse.status);
+        }
+        return reponse.text();
+      }
+
+      async function chargerJson(url) {
+        const reponse = await fetch(url);
+        if (!reponse.ok) {
+          throw new Error('Erreur HTTP ' + reponse.status);
+        }
+        return reponse.json();
+      }
+
+      async function chargerPays() {
+        const zone = document.getElementById('capitales');
+        try {
+          const data = await chargerTexte(URL_CAPITALES);
+          console.log(data);
+          zone.textContent = data;
+        } catch (error) {
+          zone.textContent = String(error);
+        }
+      }
+
+      async function chargerPollution() {
+        const zone = document.getElementById('pollution');
+        try {
+          const data = await chargerJson(URL_POLLUTION);
+          console.log('Données reçues :', data);
+          zone.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+          zone.textContent = String(error);
+        }
+      }
+
+      async function envoyerUtilisateur() {
+        const zone = document.getElementById('resultat');
+        const objet = {
+          nom: document.querySelector('[name="nom"]').value,
+          prenom: document.querySelector('[name="prenom"]').value,
+        };
+        const requestOptions = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(objet),
+        };
+        try {
+          const reponse = await fetch(URL_UTILISATEURS, requestOptions);
+          const data = await reponse.json();
+          if (!reponse.ok) {
+            throw new Error(data.message);
+          }
+          console.log('Données reçues :', data);
+          zone.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+          zone.textContent = String(error);
+        }
+      }
+
+      function init() {
+        document.getElementById('bouton-capitales').addEventListener('click', chargerPays);
+        document.getElementById('bouton-pollution').addEventListener('click', chargerPollution);
+        document.getElementById('bouton-envoi').addEventListener('click', envoyerUtilisateur);
+      }
+    </script>
+  </head>
+
+  <body onload="init()" class="bg-slate-50">
+    <main class="mx-auto max-w-3xl px-4 py-8">
+      <h1 class="mb-6 text-3xl font-bold">Appels Ajax – TP 9</h1>
+
+      <section class="mb-6 flex flex-col gap-3 rounded-xl bg-white p-6 shadow-sm">
+        <button
+          id="bouton-capitales"
+          type="button"
+          class="rounded-lg bg-blue-700 px-4 py-2 text-white hover:bg-blue-800"
+        >
+          Charger les capitales
+        </button>
+        <button
+          id="bouton-pollution"
+          type="button"
+          class="rounded-lg bg-blue-700 px-4 py-2 text-white hover:bg-blue-800"
+        >
+          Charger la pollution
+        </button>
+        <pre id="capitales" class="whitespace-pre-wrap text-sm text-slate-700"></pre>
+        <pre id="pollution" class="whitespace-pre-wrap text-sm text-slate-700"></pre>
+      </section>
+
+      <section class="flex flex-col gap-3 rounded-xl bg-white p-6 shadow-sm">
+        <label class="text-sm font-bold" for="nom">Nom</label>
+        <input
+          id="nom"
+          name="nom"
+          type="text"
+          class="rounded-lg border border-slate-300 px-3 py-2"
+        />
+        <label class="text-sm font-bold" for="prenom">Prénom</label>
+        <input
+          id="prenom"
+          name="prenom"
+          type="text"
+          class="rounded-lg border border-slate-300 px-3 py-2"
+        />
+        <button
+          id="bouton-envoi"
+          type="button"
+          class="rounded-lg bg-green-700 px-4 py-2 text-white hover:bg-green-800"
+        >
+          Envoyer
+        </button>
+        <pre id="resultat" class="whitespace-pre-wrap text-sm text-slate-700"></pre>
+      </section>
+    </main>
+  </body>
+</html>
